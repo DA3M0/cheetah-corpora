@@ -1,9 +1,15 @@
 # cheetah-corpora
 
-The draft-head training corpora for [Cheetah](https://github.com/DA3M0/Cheetah):
-curated, license-clean text sets with measured acceptance metadata — the
-head-farm's dispatches reference corpora from this repo, and the harness's
-held-out proxy measures what each corpus is worth.
+Curated, license-clean text corpora with measured quality metadata —
+usable for ANY training pipeline: distillation, draft-head training,
+fine-tuning, evaluation. Plain text files, no engine-specific format.
+
+Originated as the training home for [Cheetah](https://github.com/DA3M0/Cheetah)'s
+draft heads (the head-farm's dispatches reference corpora from this repo,
+and the harness's held-out proxy measures what each corpus is worth) —
+but the corpora are deliberately general: bring your own training, bring
+your own distribution. The self-designed category exists exactly for
+that.
 
 ## The two categories
 
