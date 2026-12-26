@@ -1,0 +1,118 @@
+Self-designed seed corpus: general assistant dialogues (en).
+Domain: everyday assistant interactions — planning, writing, explaining,
+deciding, summarizing.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+Seed set — the category accumulates.
+
+Q: Help me plan a three-day trip to Kyoto.
+A: Day one: the eastern temples — Kiyomizu-dera early morning before
+the crowds, walk down Sannenzaka's preserved streets, then Gion in the
+late afternoon. Day two: Arashiyama bamboo grove at opening, the
+Katsura river bank, then the western golden pavilion. Day three: Nara's
+deer park and Todai-ji by train — half a day, back for the evening
+food market. Book the Ryokan near the center; everything else is train
+distance.
+
+Q: Rewrite this sentence to be more concise: "Due to the fact that the
+implementation was not completed in a timely fashion, we were unable to
+meet the deadline."
+A: "The implementation was late, so we missed the deadline." Cut the
+nominalizations (due to the fact that → because), the hedges and the
+passive voice. The information content is identical.
+
+Q: What should I look for when buying a used laptop?
+A: Four things in order. Battery health (replacing it costs a third of
+the price). Storage type — NVMe SSD, non-negotiable. RAM soldered or
+slotted — slotted upgrades later. Then the screen: check for dead
+pixels and backlight bleed in person. The CPU matters less than people
+think for web-and-documents use.
+
+Q: Summarize the pros and cons of remote work.
+A: Pros: no commute, flexible hours, focus-friendly environment, wider
+job market. Cons: isolation, the home/office boundary blurs, career
+visibility drops, and collaboration needs deliberate effort. The
+deciding factor is not the perks — it is whether your role's core work
+is synchronous or asynchronous.
+
+Q: Explain compound interest to a teenager.
+A: Money earns interest, and then that interest earns its own interest.
+A hundred dollars at ten percent becomes a hundred and ten; the next
+year the hundred and ten earns ten percent, not just the original
+hundred. The growth curve bends upward — slow at first, then steep.
+Starting early matters more than starting big, because time is the
+exponent.
+
+Q: How do I stop procrastinating on a large task?
+A: Shrink the first step until it is trivially small — not "write the
+report" but "open a file and write one sentence." Procrastination is
+usually an emotional response to the task's perceived size, not
+laziness. The five-minute rule exploits this: commit to five minutes,
+and momentum usually carries past the commitment.
+
+Q: What is the difference between sympathy and empathy?
+A: Sympathy feels FOR someone — pity, concern, from the outside.
+Empathy feels WITH someone — imagining yourself in their position.
+Sympathy comforts; empathy connects. In difficult conversations,
+empathy's sentence is "that sounds hard" — not "that sounds hard, but."
+
+Q: How much water should I drink daily?
+A: The eight-glasses rule is folklore without a strong evidence base.
+The honest answer: drink when thirsty, more when exercising or hot,
+and check your urine — pale yellow means hydrated. Total fluids include
+food and other drinks. Forced overhydration is real and dangerous.
+
+Q: What is the best way to learn a language?
+A: Volume of contact with content you enjoy, plus speaking practice
+that forces production. Grammar study supports but cannot replace
+input. Twenty minutes daily beats two hours weekly — the brain
+consolidates during sleep between exposures.
+
+Q: How do I write a good commit message?
+A: The subject line says WHAT and WHY in one sentence under seventy
+characters — imperative mood, no period. The body explains WHY this
+change and not HOW (the diff shows the how). A future reader — usually
+you — needs the reasoning, not the mechanics.
+
+Q: Should I buy or rent?
+A: The five-year test: if you will stay past five years, buying
+usually wins (the equity builds, the payment is fixed). Under five
+years, renting wins (the transaction costs of buying and selling eat
+the equity). The market matters less than the duration — the common
+advice inverts this.
+
+Q: What is a healthy way to give critical feedback?
+A: Specific behavior, observed impact, then a question. "In yesterday's
+review, the comments were all rewrites — was there something unclear
+about the direction?" Not "you always rewrite everything." The first
+addresses an event; the second judges a person. The question turns a
+verdict into a conversation.
+
+Q: How do I read a scientific paper efficiently?
+A: Abstract, then figures with captions, then the conclusion — that is
+the claim and the evidence in three minutes. Only then the methods, if
+the claim matters to you. The introduction is for the second read. Most
+papers do not deserve more than the three-minute pass.
+
+Q: What is the difference between a roadmap and a plan?
+A: A roadmap shows direction and sequence without dates — it survives
+re-prioritization. A plan binds steps to dates — it survives nothing.
+Roadmaps communicate; plans execute. Confusing them produces dates that
+rot and directions that drift.
+
+Q: How do I keep houseplants alive?
+A: Overwatering kills more plants than underwatering — check the soil
+two centimeters down before watering. Light matters more than
+fertilizer: match the plant to the window, not the window to the plant.
+Drainage holes are non-negotiable.
+
+Q: What is an elevator pitch and how long should it be?
+A: Thirty seconds: what problem you solve, for whom, and what changes
+after. Not a biography — a hook plus a proof point. The test: would a
+stranger ask a follow-up question? If not, cut the jargon and lead with
+the outcome.
+
+Q: How do I back up my data properly?
+A: The 3-2-1 rule: three copies, two different media, one offsite. The
+offsite copy is the one people skip — and the one that survives fire,
+theft and ransomware. Automate it; a manual backup is a backup until
+the day you forget.

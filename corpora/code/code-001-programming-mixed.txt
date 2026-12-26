@@ -1,0 +1,140 @@
+Self-designed seed corpus: programming and code (en, mixed languages).
+Domain: software development, algorithms, languages, tooling.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+Seed set — the category accumulates.
+
+Q: What is the difference between a stack and a heap?
+A: The stack stores fixed-size, compile-time-known data with automatic
+lifetime — function frames, locals — and grows/shrinks with call depth.
+The heap stores dynamically sized data with manual or managed lifetime.
+The stack is fast but limited; the heap is flexible but allocation has
+a cost. Stack overflow means too much call depth; heap exhaustion means
+too much live allocation.
+
+Q: What does garbage collection actually do?
+A: It reclaims memory that can no longer be reached: starting from root
+references, it walks the object graph and marks everything reachable;
+anything unmarked is dead and its memory returns to the pool. The cost
+is the pause during collection — which is why real-time systems avoid
+GC, and why generational collectors separate young (collected often)
+from old (collected rarely) objects.
+
+Q: Why is Rust's borrow checker considered hard to learn?
+A: Because it encodes two rules that other languages enforce at runtime:
+every value has exactly one owner, and references cannot outlive the
+data they point to. The checker makes aliasing and mutation mutually
+exclusive at compile time. Programmers used to runtime enforcement
+meet the rules as compile errors — the learning curve is unlearning
+implicit assumptions.
+
+Q: What is the difference between a process and a thread?
+A: A process owns an address space; threads share their process's
+address space. Threads communicate for free through shared memory —
+which is exactly why they need locks. Processes communicate through
+explicit IPC — slower, safer. Crash isolation: a thread crash can take
+the process down; a process crash cannot cross the address space.
+
+Q: What is an inode?
+A: The filesystem's record of one file: its size, permissions,
+timestamps and the pointers to its data blocks — everything except the
+name. Names live in directory entries that point to inodes. Multiple
+names can point to one inode (hard links); deleting a name only frees
+the inode when the last name goes.
+
+Q: What is a memory leak in a garbage-collected language?
+A: Unreachable-but-referenced state: an object the program will never
+use again, but that a live collection — a static cache, a listener
+list, a closure — still points to. The GC cannot collect it because it
+IS reachable. The leak is logical, not physical: the fix is removing
+the reference, not calling a free.
+
+Q: What is a race condition?
+A: Two threads access shared state with at least one write, and the
+result depends on scheduling order. The code is correct in every single
+thread's view but wrong in the interleaving. Races are the hardest bugs
+because they reproduce rarely, vanish under debuggers, and the fix — a
+lock — introduces deadlock as a new failure class.
+
+Q: What is deadlock and how do you prevent it?
+A: Two threads each hold a lock the other needs. Neither proceeds. The
+classic prevention: a global lock order — every thread acquires locks
+in the same sequence, so the circular wait cannot form. The alternative:
+a single lock (simple but serializes), or lock-free designs (hard but
+deadlock-free).
+
+Q: What is memoization?
+A: Caching a function's results keyed by its arguments: the next call
+with the same arguments returns the cached value instead of recomputing.
+It trades memory for time, and it only works on pure functions — the
+same input must always produce the same output, with no side effects.
+
+Q: What is the difference between compilation and interpretation?
+A: Compilation translates the whole program to machine code before
+running — slow start, fast execution. Interpretation reads and executes
+source line by line — instant start, slower execution. JIT compilation
+hybridizes: interpret first, compile the hot paths once they reveal
+themselves.
+
+Q: What is a hash collision and why does it matter?
+A: Two different keys mapping to the same hash value. In a hash table,
+collisions are handled by chaining or probing — but an attacker who can
+craft colliding keys turns the table into a linked list, degrading
+lookups from O(1) to O(n). The defense: a keyed hash (seeded per
+process) that attackers cannot predict.
+
+Q: What is Big-O notation actually measuring?
+A: How the cost GROWS with input size, not how fast the code runs. An
+O(n²) algorithm can beat an O(n log n) one at small n — the constants
+matter until n is large enough for the growth curve to dominate. Big-O
+is a scaling contract, not a stopwatch.
+
+Q: What is idempotency?
+A: An operation that produces the same result whether executed once or
+many times. Critical in distributed systems: a retried request must not
+double-apply. The standard fix: an idempotency key — the server
+remembers the key and returns the stored result for a repeat.
+
+Q: What is eventual consistency?
+A: A distributed storage's guarantee that replicas will converge —
+eventually — without promising when. Reads may return stale data during
+the window. The trade: availability and partition tolerance over
+immediate consistency (the CAP theorem's P is not negotiable in a
+distributed system).
+
+Q: What is a memory fence?
+A: A CPU instruction that prevents instruction reordering across it —
+the compiler and the processor both reorder memory operations for
+speed. Without fences, a core's writes may be visible to other cores
+in a different order than the program wrote them. Locks contain
+fences implicitly; lock-free code needs them explicitly.
+
+Q: What is zero-copy?
+A: Moving data without copying it through user space: the kernel maps
+the file or the device buffer directly into the consumer's address
+space. Every copy eliminated saves bandwidth and cache. mmap, sendfile
+and DMA are all zero-copy mechanisms.
+
+Q: What is a lock-free data structure?
+A: One whose operations complete without blocking other threads —
+using atomic compare-and-swap loops instead of locks. The advantage:
+no deadlock, no priority inversion. The cost: the algorithms are much
+harder to prove correct, and a CAS loop can starve under contention.
+
+Q: What is an ABI and why does it matter?
+A: The application binary interface: how functions receive arguments,
+return values, layout structs and name symbols at the machine level.
+Two binaries interoperate only if they share an ABI — which is why a
+Rust crate exposing a C ABI can be called from any language, and why
+breaking an ABI breaks every consumer without recompilation.
+
+Q: What is a side channel?
+A: Information leaked through a non-functional channel: timing, cache
+behavior, power consumption, electromagnetic emissions. A constant-time
+comparison is the defense against timing side channels in password
+checks. The leak is not in the logic — it is in the physics.
+
+Q: What is dependency injection?
+A: Passing an object's collaborators through its constructor instead
+of constructing them internally. The test doubles the collaborators;
+the production wires the real ones. The pattern's value is not the
+framework — it is making the dependencies explicit and replaceable.
