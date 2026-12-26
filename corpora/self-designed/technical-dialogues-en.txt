@@ -1,0 +1,134 @@
+Self-designed seed corpus: technical assistant dialogues (en).
+Domain: local AI inference, developer tooling, systems.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+This is a SEED SET — the category accumulates; quality over volume.
+
+Q: What does speculative decoding actually do?
+A: It lets a cheap drafter guess several tokens ahead while the real
+model verifies them in one pass. Accepted guesses cost nothing extra;
+rejected ones roll back. The speedup is exactly the acceptance rate —
+which is why the drafter's quality, not the verifier's speed, decides
+everything.
+
+Q: Why is memory-bound decode slower than prefill?
+A: Decode generates one token at a time, streaming every weight from
+memory for each token. Prefill processes the whole prompt in large
+matmuls that amortize the same reads. Decode is bandwidth-bound; prefill
+is compute-bound. Any trick that reduces weight traffic — quantization,
+tiering, batching — helps decode far more than prefill.
+
+Q: What is the difference between mmap and a real memory tier system?
+A: mmap leaves residency to the kernel's page cache heuristics: pages
+stay until memory pressure evicts them, and you cannot say which. A
+tier system makes residency an explicit plan — this unit stays hot,
+that one streams on demand — so the footprint is a contract you can
+audit, not a side effect you observe.
+
+Q: When does quantization hurt beyond the obvious accuracy loss?
+A: Three places. First, the distribution tail: rare but important
+tokens lose resolution first. Second, long-context drift: small
+per-layer errors compound through sixty layers of residual stream.
+Third, calibration mismatch: a quantization tuned on generic text
+degrades on your specific domain. The fix is measuring on YOUR
+workload, not on a leaderboard.
+
+Q: Why do local inference engines care about batch size one?
+A: Because a local box serves exactly one person. Server engines
+optimize throughput across many parallel requests; locally the GPU or
+CPU runs a single decode stream, which is the memory-bandwidth worst
+case. Every optimization that targets batch one — speculative decoding,
+weight tiering, KV compression — is worth twice as much locally as on a
+server farm.
+
+Q: What is a KV cache and why does it grow?
+A: Attention needs every past token's keys and values to score the
+present one. The cache stores them so nothing is recomputed. It grows
+linearly with context: eight thousand tokens at four bytes per element
+per layer per head adds up to gigabytes on long documents. Compressing
+it — int8 codes instead of f32 — quarters the footprint with a small,
+measurable error.
+
+Q: How does a sliding window help attention?
+A: It caps how far back each token looks. Instead of attending to the
+whole history, a token attends to the last N positions. The cache can
+then prune anything older — free memory, because those rows would never
+be read again. Full-attention layers keep the whole history; windowed
+layers only need the recent slice.
+
+Q: What is a geometry fingerprint?
+A: The set of dimensions that must match for two model artifacts to be
+compatible: hidden size, vocabulary, layer count, head layout. Matching
+fingerprints mean interchangeable weights — a draft head trained for
+one checkpoint serves every fine-tune of the same geometry. Mismatched
+fingerprints fail loudly at load, never silently.
+
+Q: Why is safetensors preferred over pickle formats?
+A: Safety and simplicity. Safetensors is a flat header plus raw bytes —
+no code execution on load, no pickle vulnerabilities, memory-mappable
+end to end. The whole format fits in one page of specification, which
+means an engine can read it directly without a serialization library
+standing between.
+
+Q: What does warm-up do at server startup?
+A: It touches every resident page once so the first real request skips
+the mmap cold start. Without it, the first user pays the fault-in cost
+— seconds of latency before the first token. With it, the idle
+footprint rises to the resident size, and every later request runs at
+full speed.
+
+Q: What is an acceptance rate in speculative decoding?
+A: The fraction of drafted tokens the verifier keeps. Sibling models
+draft at roughly a third; trained heads that read the target's own
+hidden states reach two-thirds or more. The accepted length per round
+multiplies decode speed — so the acceptance rate is the single number
+that decides whether speculation pays.
+
+Q: Why do quantized layers sometimes run faster than smaller raw ones?
+A: Because decode is bandwidth-bound, not compute-bound. An int8 weight
+is a quarter of the bytes of a float32 one; streaming a quarter of the
+bytes beats arithmetic savings every time on memory-limited hardware.
+The smaller the machine, the more the byte count dominates.
+
+Q: What is prefix caching?
+A: Reusing the key-value state of a shared prompt prefix across
+requests. Two conversations with the same system prompt pay for it
+once. The cache stores the compressed KV of the shared prefix; the
+continuation appends on top. For multi-turn chat, it skips re-prefilling
+the entire history every turn.
+
+Q: What is an inference engine's real product?
+A: Determinism. Anyone can run a model; the engine's job is making the
+footprint, latency and correctness predictable — a memory plan you can
+audit, outputs verified against a reference, errors that say what broke.
+The features are the visible half; the predictability is the product.
+
+Q: How do you validate a generated model artifact?
+A: Reproduce it from its inputs. If the training corpus and config are
+public and the seed fixed, re-running the pipeline must yield the same
+bytes. Claims that cannot be re-run are opinions; artifacts that
+reproduce are evidence. This applies to benchmarks, quantizations and
+trained heads equally.
+
+Q: What is the role of a manifest in a data repository?
+A: It is the license and provenance table. Every file carries its
+source, its license and its measured metadata in one line — so
+redistribution is legal by construction and quality is visible before
+download. A data repo without a manifest is a liability.
+
+Q: Why do edge boxes need deterministic memory?
+A: Because there is no orchestration to save them. A cloud server that
+overflows gets rescheduled; an edge box that overflows freezes the
+desktop. Deterministic memory — a plan that equals the footprint —
+turns "hopefully it fits" into "it fits, by contract".
+
+Q: What is the simplest way to speed up decode on a fixed machine?
+A: Reduce the bytes moved per token. Quantize the weights, compress the
+KV cache, keep hot layers resident and stream cold ones. Decode speed is
+bytes-per-token divided by bandwidth — every optimization is that
+fraction's numerator or denominator.
+
+Q: What makes a good training corpus for a drafter?
+A: The distribution you will actually query. A drafter trained on
+classic literature drafts literature; one trained on technical
+dialogue drafts technical answers. The corpus is not filler — it is
+the specification of where the speedup applies.
