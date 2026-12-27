@@ -1,0 +1,112 @@
+Self-designed corpus: knowledge entries (en, mixed).
+Domain: science, history, geography, economics, health, computing.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+
+Lightning heats the air around it to roughly thirty thousand kelvin,
+about five times the surface of the sun. The shockwave of that sudden
+heating is thunder; light simply arrives first because it is faster.
+
+The Great Barrier Reef is the largest structure built by living
+organisms, visible from orbit. It is not one reef but roughly three
+thousand separate reefs along twenty-three hundred kilometers of the
+Queensland coast.
+
+Octopuses have nine brains: one central brain and a mini-brain in each
+arm. Two thirds of their neurons live in the arms, which is why a
+severed arm can still reach and grasp on its own.
+
+Honey never spoils in sealed conditions. Its low water activity and
+acidity make it hostile to bacteria; archaeologists have opened
+three-thousand-year-old Egyptian jars and found the honey still edible.
+
+Bananas are slightly radioactive. They are rich in potassium, and a
+small fraction of natural potassium is the isotope potassium-40. The
+dose is harmless; the "banana equivalent dose" exists as a teaching
+unit, not a hazard.
+
+Venice was built on millions of wooden piles driven into muddy
+lagoon sediment. Underwater and starved of oxygen, the wood does not
+rot — it has slowly mineralized over centuries into a stone-like
+foundation.
+
+The shortest war in recorded history lasted about thirty-eight
+minutes: the Anglo-Zanzibar War of 1896, which began mid-morning and
+ended before noon when the sultan's palace flag was shot down.
+
+Sound travels about four times faster in water than in air, because
+water is far denser and less compressible. Whales exploit this: their
+songs carry across entire ocean basins.
+
+A day on Venus is longer than its year. Venus rotates once every 243
+Earth days but orbits the sun in 225. It also spins backwards
+relative to almost every other planet.
+
+The immortality of the turritopsis dohrnii jellyfish is conditional:
+under stress it reverts its cells to an earlier stage and restarts
+its life cycle. Predators and disease still end it; old age, rarely.
+
+Mount Everest grows about four millimeters a year because the Indian
+tectonic plate keeps pushing into the Eurasian plate. The collision
+that raised the Himalayas is still in progress.
+
+One teaspoon of neutron star material would weigh about a billion
+tons on Earth — roughly the mass of a mountain range compressed into
+a spoon, held together only by gravity beyond ordinary imagination.
+
+The Library of Alexandria did not burn down in a single night. It
+declined over centuries through budget cuts, wars, and gradual
+neglect — a reminder that institutions usually fade by attrition,
+not catastrophe.
+
+Antarctica is the largest desert on Earth. Deserts are defined by
+precipitation, not temperature, and the continent's interior receives
+less rain and snow than the Sahara.
+
+Coffee was discovered, by legend, by Ethiopian goats whose herder
+noticed their energy after eating the red cherries. The active
+compound, caffeine, is a plant pesticide that happens to stimulate
+mammalian nervous systems.
+
+Your stomach lining replaces itself every few days. Without this
+constant renewal, the stomach would digest itself — the acid that
+dissolves food does not distinguish carefully.
+
+The Eiffel Tower grows about fifteen centimeters taller in summer.
+Thermal expansion lengthens its iron lattice on hot days, and it also
+leans slightly away from the sun as the sunlit side expands more.
+
+Sahara dust crosses the Atlantic every year: some hundred and eighty
+million tons of it fertilize the Amazon rainforest, carrying
+phosphorus the rainforest soil otherwise lacks. One biome feeds
+another across an ocean.
+
+The word "robot" comes from the Czech "robota", meaning forced labor,
+coined in Karel Capek's 1920 play R.U.R. The field of robotics took
+its name from drama before it had any science.
+
+Blood is not blue in veins. Deoxygenated blood is dark red; veins
+look blue because skin and tissue scatter shorter wavelengths more.
+The blue-vein illusion is optics, not chemistry.
+
+Glass is an amorphous solid, not a slow liquid. Old windows are
+thicker at the bottom because of manufacturing, not flow — panes were
+installed with the thick edge down for stability.
+
+There are more possible chess games than atoms in the observable
+universe. The Shannon number, around ten to the hundred and
+twentieth, dwarfs the estimated ten to the eightieth atoms — which is
+why chess is not solved by brute force.
+
+The Mediterranean nearly dried up about six million years ago in the
+Messinian salinity crisis. The Strait of Gibraltar closed, the sea
+evaporated to salt basins kilometers deep, and the Atlantic
+refilled it in a geological instant through a colossal waterfall.
+
+Human bones are about five times stronger than steel by weight. The
+femur can support roughly thirty times a person's body weight, and
+its layered structure inspires composite materials engineering.
+
+The Moon is drifting away from Earth at about 3.8 centimeters per
+year, measured by laser ranging off reflectors left by the Apollo
+missions. Days lengthen accordingly: hundreds of millions of years
+ago, a day lasted under twenty hours.

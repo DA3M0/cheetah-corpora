@@ -10,10 +10,14 @@ trained heads' configs cite.
 |---|--------|------|----------|--------|
 | technical-001 | Technical dialogues (en) | `corpora/technical/technical-001-dialogues-en.txt` | en | local AI / dev tooling / systems |
 | technical-002 | Technical Q&A (zh) | `corpora/technical/technical-002-qa-zh.txt` | zh | local AI / dev tooling / systems |
+| technical-003 | Local inference & systems (zh) | `corpora/technical/technical-003-inference-zh.txt` | zh | inference engines / memory & cache / quantization / serving |
 | code-001 | Programming mixed (en) | `corpora/code/code-001-programming-mixed.txt` | en | software development / algorithms / tooling |
+| code-002 | Code explanation Q&A (mixed) | `corpora/code/code-002-explain-mixed.txt` | en | algorithms / data layout / profiling / concurrency / testing |
 | assistant-001 | General assistant (en) | `corpora/assistant/assistant-001-general-en.txt` | en | planning / writing / explaining / deciding |
 | assistant-002 | General assistant (zh) | `corpora/assistant/assistant-002-general-zh.txt` | zh | planning / writing / explaining / deciding |
+| assistant-003 | Assistant task dialogues (en) | `corpora/assistant/assistant-003-tasks-en.txt` | en | planning / writing / deciding / summarizing / working habits |
 | knowledge-001 | Knowledge entries (zh, mixed) | `corpora/knowledge/knowledge-001-zh-mixed.txt` | zh | science / history / geography / economics / health |
+| knowledge-002 | Knowledge entries (en, mixed) | `corpora/knowledge/knowledge-002-en-mixed.txt` | en | science / history / geography / computing / health |
 
 All entries: project-owned (authored in-repo, no external source, no
 license constraints). New corpora: the next number in their category.

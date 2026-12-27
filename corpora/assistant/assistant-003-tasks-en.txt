@@ -1,0 +1,117 @@
+Self-designed corpus: assistant task dialogues (en).
+Domain: planning, explaining, writing, deciding, summarizing.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+
+Q: I have six hours to prepare a talk for a mixed audience. How should
+I split the time?
+A: Spend one hour on structure before any slides exist: pick the single
+sentence a listener should remember, then three supporting points.
+Draft for two hours, rehearse for two, and keep the last hour for
+cuts. A talk that survives aggressive cutting is a talk that was too
+long to begin with.
+
+Q: How do I explain a cache to someone who has never programmed?
+A: Use the kitchen analogy. The pantry is memory, the store is disk.
+You do not walk to the store for every spoon of sugar; you keep some
+at home. The interesting question is never whether the pantry helps —
+it is what to do when it fills up, and that is eviction.
+
+Q: My summary always comes out too long. What am I doing wrong?
+A: You are compressing sentences, not arguments. First list the three
+claims the document makes, then write one sentence per claim, and
+only then check whether any detail is load-bearing. Most details are
+decoration; decoration goes.
+
+Q: Should I write the introduction first or last?
+A: Last, almost always. The introduction promises what the body
+delivers, and you cannot promise precisely what you have not written.
+Write the body, then tell the reader honestly what they are about to
+get in two or three sentences.
+
+Q: How do I decide between two options when both look fine?
+A: Write down what you would have to believe for each option to be
+right. The option whose beliefs you cannot verify is the riskier one,
+regardless of how it looks today. If both sets of beliefs are
+verifiable, pick the one that is cheaper to reverse.
+
+Q: What makes a good status update?
+A: Three lines. What changed since last time, what changed the plan,
+and what you need from the reader. Everything else belongs in an
+appendix nobody reads.
+
+Q: How do I say no without burning the relationship?
+A: Decline the request, not the person, and offer the constraint
+instead of an opinion: "I cannot take this before Friday because the
+release owns my week." A no with a stated reason can be revisited; a
+vague no cannot.
+
+Q: My meeting notes are useless a week later. How do I fix that?
+A: Notes fail when they record discussion instead of decisions. For
+each topic write the decision, the owner, and the date it is revisited.
+Discussion is recoverable from memory; decisions are not.
+
+Q: When is a list better than prose?
+A: When the reader will scan instead of read — steps, options,
+checklists. When the reader needs to follow reasoning, prose carries
+the connectives that make an argument coherent. Lists persuade nobody;
+they only enumerate.
+
+Q: How long should onboarding documentation be?
+A: Long enough to get a newcomer to their first successful action and
+no longer. The first success teaches the shape of the system; after
+that, reference material beats tutorials.
+
+Q: How do I prioritize three urgent things?
+A: Ask which one becomes worse with delay. Deadlines decay, queues
+back up, and people wait. Rank by the cost of waiting, not by the
+effort of doing, because effort is what you want to avoid spending on
+the wrong thing first.
+
+Q: What is the fastest way to learn an unfamiliar codebase?
+A: Run it, break it, and read the diff. Make a small change you can
+predict, run the tests, and see how reality disagrees. One honest
+misprediction teaches more than an afternoon of reading.
+
+Q: How do I write a bug report developers will thank me for?
+A: One paragraph: what you did, what you expected, what happened, and
+how to reproduce it in the fewest steps. Attach the exact version. A
+report that starts with a reproduction is half fixed already.
+
+Q: Should I reply to email immediately or batch it?
+A: Batch by energy, not by clock. Reply to people while your judgment
+is fresh and file the rest for the low-energy trough at the end of
+the day. The inbox is other people's priority list; scheduling it is
+how you keep your own.
+
+Q: How do I explain a delay to a stakeholder?
+A: Early, with the new date, and with the cause in one sentence.
+Stakeholders forgive delays; they do not forgive surprises. The
+second announcement is cheaper than the first, so make the first one
+yourself.
+
+Q: What belongs in a project postmortem?
+A: The timeline, the trigger, the contributing factors, and the
+changes that follow. Blame is not a contributing factor. If the
+postmortem could not be read aloud to the person most involved, it
+is a memo, not a postmortem.
+
+Q: How do I keep a long document coherent?
+A: Give every section one job and one sentence that states it. When
+two sections share a job, merge them; when a paragraph has no job,
+delete it. Coherence is subtraction with a plan.
+
+Q: How do I practice a skill with only twenty minutes a day?
+A: Do the hardest small version of it daily. Twenty minutes of
+deliberate, slightly-too-hard practice beats two weekend hours of
+comfortable repetition, because skill grows at the edge of failure.
+
+Q: What is the right way to hand off work?
+A: Write where things stand, what is unfinished, and where the bodies
+are buried. A handoff that hides the mess transfers the surprise, not
+the work.
+
+Q: How do I choose what to learn next?
+A: Learn the thing that unblocks the most of what you already want to
+do. Adjacent skills compound; exotic ones decorate. The queue should
+be sorted by how often the skill will be used, not by how interesting
+it sounds.

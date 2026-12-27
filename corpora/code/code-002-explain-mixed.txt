@@ -1,0 +1,120 @@
+Self-designed corpus: code explanation Q&A (mixed).
+Domain: algorithms, data layout, profiling, concurrency, testing.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+
+Q: Why does iterating a flat array beat iterating a list of structs?
+A: Contiguity. A flat array reads one cache line after another; a
+list of pointers chases addresses all over the heap. The CPU
+prefetcher loves linear scans and hates pointer chasing. Layout is
+often worth more than algorithmic micro-optimizations.
+
+Q: What does it mean for a hash map to have poor locality?
+A: Each probe jumps to a pseudo-random bucket, so almost every
+access is a cache miss. Open addressing with a dense table does
+better: entries live side by side, and a probe usually hits the
+same cache line as its neighbor.
+
+Q: Why is binary search not always faster than linear scan?
+A: For small arrays the branch mispredictions of binary search cost
+more than linear scan's predictable streaming. Branchless linear
+scan with a sentinel routinely wins under a few dozen elements.
+Measure at the size you actually ship.
+
+Q: What is false sharing?
+A: Two threads writing to different variables that happen to sit on
+the same cache line. The line ping-pongs between cores even though
+the threads share nothing. Pad hot per-thread counters to a cache
+line and the problem disappears.
+
+Q: Why do benchmarks lie about cold starts?
+A: A benchmark runs the hot loop thousands of times; the first
+iteration pays page faults, cache fills, and branch predictor
+warmup. Report warm and cold numbers separately, and never let a
+warm mean stand in for the first-request experience.
+
+Q: What is the difference between latency and throughput?
+A: Latency is how long one item takes; throughput is how many
+items finish per second. Batching raises throughput and usually
+raises latency. Know which one the user feels — interactive
+systems feel latency, batch systems feel throughput.
+
+Q: Why is allocation in a loop a smell?
+A: Each allocation may take a lock, zero memory, and fragment the
+heap. Hoist the allocation, reuse a buffer, or use a small-vector
+optimization. The win is not the allocation itself but the cache
+state you preserve.
+
+Q: When does a ternary branch become a select?
+A: When the compiler can emit a cmov instead of a jump. A branch
+the predictor cannot learn becomes 15-20 cycles of mispredict; a
+select is one instruction. Hot, unpredictable branches want
+branchless forms.
+
+Q: What does memory pooling actually buy?
+A: Constant-time allocation with zero lock contention for the hot
+size class, and better locality because pooled blocks sit
+together. It costs complexity and fragmentation risk. Pool the
+allocation profile that profiling actually shows, not the one you
+imagine.
+
+Q: Why write the reference implementation first?
+A: A slow, obviously-correct version is the oracle for the fast
+one. The fast version is only an optimization if it produces
+identical output; without an oracle you are testing against your
+own optimism.
+
+Q: What is a property-based test good for that an example test is not?
+A: It explores the input space instead of the paths you thought of.
+Give it invariants — roundtrip, order-independence, idempotence —
+and it finds the asymmetric edge cases. Example tests document
+intent; property tests attack it.
+
+Q: How do you test a cache eviction policy?
+A: Drive it with a scripted access sequence and assert the exact
+victim order. Statistical tests hide off-by-one errors behind
+averages; eviction is deterministic, so test it deterministically.
+
+Q: Why keep the SIMD kernel and the scalar kernel side by side?
+A: The scalar version is the reference: readable, obviously correct,
+and the fallback when the instruction set is absent. The SIMD
+kernel is validated against it element by element. Shipping only
+the vector path means shipping untestable code.
+
+Q: What is the real cost of an atomic operation?
+A: Not the instruction — the cache-line synchronization. An atomic
+add on a contended line serializes cores; uncontended it is nearly
+free. Shard the contention before you micro-optimize the
+instruction.
+
+Q: Why does adding threads eventually slow a program down?
+A: Coordination overhead grows with the square of participants:
+locks, cache coherence, scheduler churn. Past the knee, each
+thread adds queueing faster than it adds capacity. The knee is
+where you measure, not where you guess.
+
+Q: What does "measure before optimizing" concretely mean?
+A: Write down the operation, its input size, and its current time.
+Change one thing. Rerun. Keep the change or revert it. An
+optimization without a before-and-after number is a rumor.
+
+Q: Why are scratch buffers reused across calls?
+A: Allocation and first-touch page faults dominate small, hot
+operations. A per-instance scratch arena pays the page faults once
+and turns every later call into pure compute.
+
+Q: What makes an API hard to misuse?
+A: The type system answers it: units in type names, lifetimes made
+explicit, invalid states unrepresentable. Documentation warns; the
+signature prevents. Prefer prevention with a comment to a comment
+without prevention.
+
+Q: Why does the first parallel version often gain nothing?
+A: The work was memory-bound: the bandwidth was already saturated,
+and threads just queue for it. Parallelize compute-bound work, or
+restructure the memory access until it becomes compute-bound.
+
+Q: How do you debug a race that only appears in release builds?
+A: Assume the optimizer exposed a data race that debug timing hid.
+Sanitizers on the release configuration, and a lockstep
+deterministic scheduler for tests. Timing-dependent reproducibility
+is the bug's best friend.
