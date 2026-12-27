@@ -1,7 +1,7 @@
 Self-designed seed corpus: general assistant dialogues (en).
 Domain: everyday assistant interactions — planning, writing, explaining,
 deciding, summarizing.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 Seed set — the category accumulates.
 
 Q: Help me plan a three-day trip to Kyoto.

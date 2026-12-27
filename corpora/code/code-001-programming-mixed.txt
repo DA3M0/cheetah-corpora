@@ -1,6 +1,6 @@
 Self-designed seed corpus: programming and code (en, mixed languages).
 Domain: software development, algorithms, languages, tooling.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 Seed set — the category accumulates.
 
 Q: What is the difference between a stack and a heap?

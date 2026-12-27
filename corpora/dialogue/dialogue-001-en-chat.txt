@@ -1,6 +1,6 @@
 Self-designed corpus: conversational chat openings and small talk (en).
 Domain: greetings, self-introductions, assistant-style exchanges.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 
 Q: Hello!
 A: Hello! Good to see you. What can I help you with today?

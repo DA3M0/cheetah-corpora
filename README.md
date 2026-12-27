@@ -1,8 +1,8 @@
 # cheetah-corpora
 
 The draft-head training corpora for [Cheetah](https://github.com/DA3M0/Cheetah)
-— FULLY SELF-DESIGNED: every corpus is project-owned, authored in-repo,
-license-unencumbered by construction. Organized by category, numbered
+— FULLY SELF-DESIGNED: every corpus is authored in-repo and released under
+[CC0 1.0 Universal](LICENSE). Organized by category, numbered
 within each category (`<category>-<NNN>-<name>.txt`) — the number is the
 stable reference the head-farm dispatches and the trained head configs cite.
 

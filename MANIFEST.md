@@ -1,7 +1,8 @@
 # The corpora manifest
 
-The repo is FULLY SELF-DESIGNED: every corpus is project-owned, authored
-in-repo, no third-party text. Corpora organize by category directory;
+The repo is FULLY SELF-DESIGNED: every corpus is authored in-repo,
+contains no third-party text, and is released under CC0 1.0 Universal.
+Corpora organize by category directory;
 each corpus carries its category-scoped number (`<category>-<NNN>`).
 The number is the stable reference the head-farm dispatches and the
 trained heads' configs cite.
@@ -26,6 +27,11 @@ trained heads' configs cite.
 | technical-005 | Deployment & serving (zh) | `corpora/technical/technical-005-zh-deployment.txt` | zh | local deployment / process management / config / monitoring |
 | dialogue-001 | Conversational chat openings (en) | `corpora/dialogue/dialogue-001-en-chat.txt` | en | greetings / self-introductions / assistant exchanges |
 | dialogue-002 | Conversational chat openings (zh) | `corpora/dialogue/dialogue-002-zh-chat.txt` | zh | greetings / self-introductions / assistant exchanges |
+| assistant-005 | Assistant work & collaboration (zh) | `corpora/assistant/assistant-005-zh-work.txt` | zh | task breakdown / project collaboration / decision records / communication |
+| code-005 | Software engineering practice (mixed) | `corpora/code/code-005-mixed-engineering.txt` | en / zh | reliability / observability / testing / refactoring / API design |
+| knowledge-004 | Everyday knowledge (zh) | `corpora/knowledge/knowledge-004-zh-everyday.txt` | zh | health / society / history / science / everyday decisions |
+| dialogue-003 | Daily conversation (en) | `corpora/dialogue/dialogue-003-en-daily.txt` | en | greetings / preferences / plans / apologies / small talk |
+| technical-006 | Local AI operations (en) | `corpora/technical/technical-006-en-local-ai.txt` | en | model serving / evaluation / hardware / memory / privacy |
 
-All entries: project-owned (authored in-repo, no external source, no
-license constraints). New corpora: the next number in their category.
+All entries are authored in-repo and released under
+[CC0 1.0 Universal](LICENSE). New corpora: the next number in their category.

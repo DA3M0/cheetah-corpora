@@ -1,6 +1,6 @@
 Self-designed seed corpus: technical assistant dialogues (en).
 Domain: local AI inference, developer tooling, systems.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 This is a SEED SET — the category accumulates; quality over volume.
 
 Q: What does speculative decoding actually do?

@@ -1,0 +1,97 @@
+Self-designed corpus: software engineering practice (mixed).
+Domain: reliability, observability, testing, refactoring, API design.
+License: CC0 1.0 Universal (fully authored in-repo).
+
+Q: When should you add integration tests?
+A: When the boundary itself can fail: database migration, network
+protocol, serialization, authentication, or filesystem behavior.
+Mock the external system only after the real contract is understood.
+
+问：重构和改功能能一起做吗？
+答：可以，但要分提交和验证。先做行为等价的重构，再做功能变化，
+出了问题能准确定位。一次提交同时改结构和行为，会让复盘失去依据。
+
+Q: What makes a good API error?
+A: Stable machine-readable code, human-readable summary, request
+correlation ID, and an action the caller can take. Never dump
+stack traces or expose secrets; retries should follow documented
+rules.
+
+问：幂等性为什么重要？
+答：网络超时会让客户端不知道请求是否完成。相同幂等键重复执行
+应该只产生一次效果，支付、下单和批量写入尤其要有这个机制。
+
+Q: How do you design a timeout budget?
+A: Split the end-to-end deadline across hops. Each downstream call
+gets a smaller budget than the remaining deadline, including queue
+time. Retries consume more budget, so retry count and timeout
+must be designed together.
+
+问：日志里应该记录哪些上下文？
+答：操作、关键实体ID、请求关联ID、耗时、状态和错误码。用户
+输入、令牌、密钥和私密字段不应直接落日志，数量用指标表达。
+
+Q: What is the difference between metrics, logs, and traces?
+A: Metrics answer "how much and how often", logs answer "what
+happened for this event", and traces answer "where time went
+across services". They are complementary, not interchangeable.
+
+问：如何为配置系统设默认值？
+答：默认值只用于安全、可预期且不依赖环境的行为。环境相关配置
+宁可启动失败，也不要悄悄落到错误地址。打印最终配置时要脱敏。
+
+Q: Why can a cache increase tail latency?
+A: A miss can trigger an expensive refill while the stale entry
+would have answered quickly. Add bounded concurrency, request
+coalescing, stale-while-revalidate, and timeouts; a cache should
+reduce dependencies, not hide an unbounded one.
+
+问：数据库迁移需要哪些步骤？
+答：兼容旧、新两种模型，先扩展再迁移，再切读写，最后收缩。
+每一步都可回滚；备份和恢复演练比一次手工备份更可靠。
+
+Q: What is feature flag hygiene?
+A: Give the flag an owner, purpose, creation date, and removal
+milestone. Flags for temporary rollout should not become permanent
+configuration; stale branches increase test combinations forever.
+
+问：负载测试最该测什么？
+答：测真实流量形状、数据量和依赖延迟，而不是只测空请求。至少
+看吞吐、p95/p99、错误率、资源饱和点和恢复时间。
+
+Q: How should a codebase handle secrets?
+A: Inject at runtime, scope narrowly, rotate independently, and
+never commit to source. A secret in environment variables is safer
+than source, but still needs access control and audit.
+
+问：如何判断要不要拆微服务？
+答：先问独立部署、独立扩容和独立故障是否真的需要。如果只有
+组织边界没有架构收益，模块化单体通常更简单、更可靠。
+
+Q: What makes a reliable background job?
+A: Idempotent handler, durable queue, bounded retries, visibility
+timeout, dead-letter handling, and observable progress. The
+producer should not assume delivery; the consumer should not assume
+exactly once.
+
+问：依赖升级有什么安全顺序？
+答：先看兼容性和破坏性变更，再在预生产跑最接近真实负载的测试，
+最后灰度发布。升级伴随的性能变化可能比 API 变化更隐蔽。
+
+Q: When should tests assert implementation details?
+A: Rarely. Test public behavior and observable side effects. Internal
+assertions are useful for isolated algorithms or invariants, but make
+refactoring unnecessarily expensive otherwise.
+
+问：异常应该在哪里处理？
+答：异常只在能做有效决策的层处理：重试、降级、补偿或向用户
+解释。中间层应该保留上下文向上传递，不能吞掉后再返回成功。
+
+Q: Why does a lock-free structure need careful review?
+A: Memory ordering, publication, reclamation, and ABA problems are
+easy to miss. A benchmark can pass while a rare interleaving loses
+data; prefer tested primitives and concurrency experts.
+
+问：发布时为什么要有停止标准？
+答：上线前就定义出继续、回滚或暂停的指标。到了阈值就停止，
+不靠现场争论，避免在事故中不断叠加新改动。

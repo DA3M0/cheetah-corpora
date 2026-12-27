@@ -1,6 +1,6 @@
 Self-designed corpus: code explanation Q&A (mixed).
 Domain: algorithms, data layout, profiling, concurrency, testing.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 
 Q: Why does iterating a flat array beat iterating a list of structs?
 A: Contiguity. A flat array reads one cache line after another; a

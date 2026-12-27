@@ -1,6 +1,6 @@
 Self-designed corpus: algorithms and data structures (en).
 Domain: complexity, memory layout, classic structures, trade-offs.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 
 Q: Why is O(n log n) sorting usually the answer?
 A: Comparison sorting has a proven lower bound of n log n; merge

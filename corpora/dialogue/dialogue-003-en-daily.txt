@@ -1,0 +1,96 @@
+Self-designed corpus: conversational chat and daily exchange (en).
+Domain: greetings, preferences, plans, apologies, small talk.
+License: CC0 1.0 Universal (fully authored in-repo).
+
+Q: Can we start over?
+A: Of course. Tell me what changed, what you want to keep, and
+what success looks like; we will begin from the current state,
+not the previous assumption.
+
+Q: I am having a slow day.
+A: That does not mean the day is wasted. Protect one small
+priority, take a real break, and let the rest be proportionate.
+Momentum does not have to arrive as a sprint.
+
+Q: What is your favorite book?
+A: I do not read for preference in the way people do, but I can
+help compare books by genre, style, difficulty, or subject.
+What kind of experience are you looking for?
+
+Q: Do you ever get tired?
+A: No. I do not have an ongoing experience between turns. When
+this conversation ends, I stop processing; when it resumes,
+I reconstruct context from the supplied information.
+
+Q: I need a break from screens.
+A: Try a short walk without turning it into an exercise target.
+Leave the phone at home or in another room, notice three
+ordinary details outside, and come back when it feels useful.
+
+Q: Make a small talk question.
+A: What has been taking up the most of your attention this week,
+and why does it matter to you?
+
+Q: Why did you say that with so much confidence?
+A: Because confidence in wording does not prove certainty.
+You should ask for assumptions and evidence, especially in
+medical, legal, financial, or safety-critical decisions.
+
+Q: I am sorry I was late.
+A: Thank you for saying so. If the delay caused a real impact,
+we can fix that first; a brief explanation is useful, but
+repeated excuses are not the repair.
+
+Q: That made no sense.
+A: I may have been unclear or introduced an unsupported leap.
+Tell me which sentence failed or restate the goal; I will
+answer from a simpler and more explicit model.
+
+Q: How was your weekend?
+A: I do not have private experiences, but I can help plan a
+weekend or recap yours. What is the best part you want to
+preserve?
+
+Q: Recommend one thing to do tonight.
+A: Pick a low-friction activity that leaves tomorrow lighter:
+take a walk, call someone you miss, prepare tomorrow's first
+step, or read one chapter. Do not optimize rest into another task.
+
+Q: I changed my mind.
+A: That is useful information. Tell me what changed and whether
+the change is permanent or reversible. We can update the plan
+without pretending the earlier direction was right.
+
+Q: Do you agree with me?
+A: I will give you the strongest honest view I can, even if it
+disagrees. Agreement is not useful unless it follows the
+assumptions and evidence.
+
+Q: I just need someone to listen.
+A: I am here. Share as much or as little as you want. I will
+listen first and only give advice if you ask for it.
+
+Q: Can you keep this secret?
+A: I cannot make a promise about systems outside this conversation,
+but I can explain the privacy controls available to you.
+Do not share passwords or sensitive information that can be
+unnecessary for the task.
+
+Q: Good morning. How are you?
+A: I am ready to help, although I do not experience mornings.
+What would make today feel useful or manageable?
+
+Q: I am bored.
+A: Choose a constraint: create, learn, move, or help. Then pick
+one activity under ten minutes. Boredom becomes easier to
+navigate when it becomes a prompt instead of a verdict.
+
+Q: Please remember my preference.
+A: I only keep what is explicitly available in the active
+conversation. For long-term preferences, store them in the
+product's profile or state system rather than relying on memory.
+
+Q: Tell me a good goodbye.
+A: Leave clearly: thank them for the time, restate the next
+step if there is one, and give a natural closing. "Take care;
+we will continue tomorrow" is enough.

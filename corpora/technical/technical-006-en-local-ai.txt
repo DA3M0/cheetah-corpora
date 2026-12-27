@@ -1,0 +1,116 @@
+Self-designed corpus: local AI operations and engineering (en).
+Domain: model serving, evaluation, hardware, memory, privacy.
+License: CC0 1.0 Universal (fully authored in-repo).
+
+Q: What is the first measurement for a local model?
+A: Measure correct behavior on a representative prompt set,
+then measure latency, memory, and throughput. A fast model
+is only useful if it preserves the response quality required
+by the workload.
+
+Q: Why can a benchmark score differ from real usage?
+A: Benchmarks shape prompt length, batching, context reuse,
+hardware, and temperature. Real traffic has retries, cold
+starts, mixed lengths, and concurrent users; benchmark only
+the dimensions that match those conditions.
+
+Q: How should a local AI service handle model files?
+A: Verify checksums, keep immutable version directories, and
+record provenance. Atomic renames prevent partial model
+publishes; a model ID should point to content rather than
+implicitly to a mutable download.
+
+Q: What does KV cache memory depend on?
+A: Batch size, context length, layer count, hidden size, and
+the data type of cached keys and values. Estimate worst-case
+activation and context first, then reserve headroom for
+temporary buffers and allocator fragmentation.
+
+Q: Should context be longer or responses faster?
+A: It depends on the user goal. Long context helps grounding
+and continuity but raises memory and time to first token.
+Set a practical cap, retrieve only relevant evidence, and
+measure where extra context stops improving outcomes.
+
+Q: What is speculative decoding useful for?
+A: A small draft model proposes several tokens while a large
+target verifies them in parallel. It saves target forward
+passes when the proposals are accurate, but loses benefits
+when the draft and target diverge often.
+
+Q: How do you evaluate hallucinations?
+A: Separate unsupported claims from incorrect reasoning.
+Use grounded reference sets for factuality, controlled
+questions for consistency, and human review for high-impact
+judgments. No single score covers every failure mode.
+
+Q: Why can quantization improve speed but reduce quality?
+A: Lower precision uses less memory bandwidth and storage,
+which can raise throughput. It also adds rounding error,
+particularly for sensitive weights and activations; the
+correct trade-off is task-specific.
+
+Q: What is the practical role of a context window?
+A: It bounds visible history and retrieved evidence, not the
+model's permanent memory. Summaries, indexes, or external
+state are useful when important information must persist
+beyond that window.
+
+Q: How should a local service expose GPU state?
+A: Export utilization, memory, temperature, power, and
+per-process allocation when appropriate. Respect privacy
+and access boundaries, but keep enough telemetry to diagnose
+stalling, throttling, and out-of-memory failures.
+
+Q: What is cold start in model inference?
+A: Time spent loading weights, initializing kernels, allocating
+memory, and compiling or warming runtime graphs before a
+request can be processed. Persistent workers remove repeated
+cold starts but consume memory while idle.
+
+Q: How do you prevent sensitive data from leaving a device?
+A: Disable unnecessary network calls, keep logs local, redact
+prompts, and verify third-party dependencies. Data minimization
+and explicit network policy are stronger than a single
+privacy statement.
+
+Q: Why is batching useful for throughput?
+A: A batch amortizes model loading and runtime overhead across
+several requests. It can worsen individual latency, so the
+batching window must balance queue delay against GPU
+utilization.
+
+Q: What is time to first token?
+A: The delay between request submission and the first generated
+token. It reflects queueing, prompt processing, model loading,
+and runtime setup; it is separate from the sustained generation
+speed of later tokens.
+
+Q: How do you detect a prompt-injection problem?
+A: Test instructions from data channels, retrieved documents,
+and tool outputs. Measure whether untrusted text changes tool
+permissions, hidden instructions, or protected output; do not
+rely only on keyword filters.
+
+Q: Should all tools be available to every request?
+A: No. Apply least privilege: expose only tools needed for the
+role and validate arguments independently. Tool allowlists
+reduce accidental calls and make audit trails meaningful.
+
+Q: What is an evaluation regression?
+A: A new model or prompt performs worse on an established task
+suite. Pin the suite, input order, model version, and judging
+method so that later changes can be attributed to a real
+behavioral shift.
+
+Q: How do you choose between CPU and GPU serving?
+A: Benchmark both on the actual model and batch shape. GPUs
+often win throughput for large batches, while CPUs may be
+better for small, latency-sensitive workloads or constrained
+deployments.
+
+Q: What happens when GPU memory is insufficient?
+A: The runtime may offload tensors, fail allocation, or reduce
+effective batch size. Each choice changes latency and quality;
+use explicit limits and a clean OOM policy rather than relying
+on random fallback behavior.

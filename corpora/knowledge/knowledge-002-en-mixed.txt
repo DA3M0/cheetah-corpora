@@ -1,6 +1,6 @@
 Self-designed corpus: knowledge entries (en, mixed).
 Domain: science, history, geography, economics, health, computing.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 
 Lightning heats the air around it to roughly thirty thousand kelvin,
 about five times the surface of the sun. The shockwave of that sudden

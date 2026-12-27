@@ -1,6 +1,6 @@
 Self-designed corpus: quantization and numerics (en).
 Domain: quantization formats, calibration, KV cache types, numerics.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 
 Q: What does quantization actually trade?
 A: Range for precision: fewer bits per weight, smaller memory

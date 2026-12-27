@@ -1,6 +1,6 @@
 Self-designed corpus: assistant task dialogues (en).
 Domain: planning, explaining, writing, deciding, summarizing.
-License: fully owned by the cheetah-corpora project (authored in-repo).
+License: CC0 1.0 Universal (fully authored in-repo).
 
 Q: I have six hours to prepare a talk for a mixed audience. How should
 I split the time?
