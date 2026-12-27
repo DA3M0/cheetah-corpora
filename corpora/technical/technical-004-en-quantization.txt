@@ -1,0 +1,105 @@
+Self-designed corpus: quantization and numerics (en).
+Domain: quantization formats, calibration, KV cache types, numerics.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+
+Q: What does quantization actually trade?
+A: Range for precision: fewer bits per weight, smaller memory
+footprint and bandwidth, more rounding error. The art is keeping
+the error below what the model's own numerical noise already is.
+
+Q: Why does per-channel scaling matter more than bit width at Q8?
+A: With int8 you have 256 levels; a single scale per channel maps
+them onto each channel's real distribution. Almost all Q8 error
+comes from bad scaling, not from the bit width itself.
+
+Q: Why is Q4 the practical floor for weights?
+A: Sixteen levels start clipping the distribution's tails, where
+outlier channels live. Group-wise scales (a scale per 32-128
+values) pull quality back, but the added metadata eats into the
+bandwidth win. Below that, quality falls off a cliff.
+
+Q: What is a symmetric quantizer?
+A: Zero maps to zero: levels span [-R, R] evenly. Weights are
+roughly zero-centered, so symmetric is natural for weights.
+Activations can be skewed, which is where asymmetric (zero-point)
+schemes earn their complexity.
+
+Q: What is calibration data for?
+A: Observing real activation ranges so the scales fit the actual
+distribution instead of a guess. Wrong calibration shows up as
+accuracy loss concentrated in the layers with the widest dynamic
+range.
+
+Q: Why quantize the KV cache separately from the weights?
+A: Different statistics, different lifetimes. Weights are static —
+quantize once at load. KV rows are produced at runtime, token by
+token, and their range grows with context; the quantizer has to
+track running min/max and still round-trip bit-exactly when a
+prefix snapshot is restored.
+
+Q: What breaks when you quantize KV to Q8 carelessly?
+A: Two things: scale drift (early tokens set a narrow range that
+later tokens overflow) and restore mismatch (a cached prefix
+quantized with one scale, re-appended with another, silently
+changes attention scores). The first needs per-token or running
+scales; the second needs deterministic, position-stable scales.
+
+Q: Why is decode bandwidth-bound and prefill compute-bound?
+A: Decode streams every weight once per single token; the reads
+dominate. Prefill processes all prompt tokens in large matmuls
+that amortize the same reads; the flops dominate. Hence weight
+compression pays mostly in decode, and batching pays mostly in
+decode too.
+
+Q: What does fp8 change compared to int8?
+A: The exponent. fp8 keeps relative precision across magnitudes,
+which suits the huge dynamic range of activations, but hardware
+support is sparse — int8 with good scaling remains the portable
+choice.
+
+Q: What is a mixed-precision policy?
+A: Sensitive layers stay in higher precision, the bulk takes the
+low one. Norm weights, embeddings and lm-head rows are classic
+keep-in-fp16 candidates: they are tiny, so keeping them costs
+almost nothing, and their error propagates everywhere.
+
+Q: Why does a dequantize-on-load scheme help?
+A: The disk footprint and page-cache traffic use the low-bit
+format, while the compute kernels see plain fp32. The decode
+GEMV then reads a dequantized, contiguous, compute-friendly
+layout — slower load, faster every step.
+
+Q: What is the difference between static and dynamic ranges?
+A: Static ranges are fixed at calibration; dynamic ones track
+min/max at runtime. Static is predictable and snapshot-safe;
+dynamic fits data better but makes bitwise restore of a KV
+prefix fragile unless the scale is derived only from stable
+quantities.
+
+Q: Why is rounding mode not a detail?
+A: Round-to-nearest is unbiased in theory but biased by a
+distribution's asymmetry in practice; stochastic rounding keeps
+long accumulations from drifting, at the cost of determinism —
+and determinism is exactly what a lossless speculative loop
+needs. Deterministic rounding wins wherever bit-exactness is a
+contract.
+
+Q: What is an outlier channel?
+A: A channel whose activation magnitude dwarfs its neighbors.
+It sets the scale for everyone, wasting levels on the rest.
+Per-channel scaling, outlier splitting or keeping that channel
+in fp16 are the standard responses.
+
+Q: How do you validate a quantization change?
+A: Same input, old and new kernels, element-wise max-abs-diff
+against a scalar reference, plus an end-to-end perplexity or
+argmax-stability check. A quantized kernel that passes max-diff
+but flips argmax on near-ties has changed the model's mind —
+that is a correctness bug, not noise.
+
+Q: Why does Q8 KV cost almost nothing in quality?
+A: Attention scores average over many heads and positions, so
+per-element rounding noise partially cancels. The residual
+sensitivity shows up in long-context retrieval, which is why
+the honest test is a long-prompt needle task, not a perplexity
+number alone.

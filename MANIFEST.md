@@ -18,6 +18,14 @@ trained heads' configs cite.
 | assistant-003 | Assistant task dialogues (en) | `corpora/assistant/assistant-003-tasks-en.txt` | en | planning / writing / deciding / summarizing / working habits |
 | knowledge-001 | Knowledge entries (zh, mixed) | `corpora/knowledge/knowledge-001-zh-mixed.txt` | zh | science / history / geography / economics / health |
 | knowledge-002 | Knowledge entries (en, mixed) | `corpora/knowledge/knowledge-002-en-mixed.txt` | en | science / history / geography / computing / health |
+| knowledge-003 | Knowledge entries (zh, mixed) | `corpora/knowledge/knowledge-003-zh-mixed.txt` | zh | science / history / geography / computing / health |
+| assistant-004 | Assistant task dialogues (zh) | `corpora/assistant/assistant-004-zh-tasks.txt` | zh | planning / writing / deciding / reporting / time management |
+| code-003 | Debugging & engineering practice (zh) | `corpora/code/code-003-zh-debugging.txt` | zh | debugging / errors / testing / concurrency |
+| code-004 | Algorithms & data structures (en) | `corpora/code/code-004-en-algorithms.txt` | en | complexity / memory layout / classic structures / trade-offs |
+| technical-004 | Quantization & numerics (en) | `corpora/technical/technical-004-en-quantization.txt` | en | quant formats / calibration / KV types / numerics |
+| technical-005 | Deployment & serving (zh) | `corpora/technical/technical-005-zh-deployment.txt` | zh | local deployment / process management / config / monitoring |
+| dialogue-001 | Conversational chat openings (en) | `corpora/dialogue/dialogue-001-en-chat.txt` | en | greetings / self-introductions / assistant exchanges |
+| dialogue-002 | Conversational chat openings (zh) | `corpora/dialogue/dialogue-002-zh-chat.txt` | zh | greetings / self-introductions / assistant exchanges |
 
 All entries: project-owned (authored in-repo, no external source, no
 license constraints). New corpora: the next number in their category.

@@ -1,0 +1,110 @@
+Self-designed corpus: algorithms and data structures (en).
+Domain: complexity, memory layout, classic structures, trade-offs.
+License: fully owned by the cheetah-corpora project (authored in-repo).
+
+Q: Why is O(n log n) sorting usually the answer?
+A: Comparison sorting has a proven lower bound of n log n; merge
+sort and heapsort reach it. Anything claiming faster for general
+comparisons is exploiting structure (range, distribution) — know
+which assumption you are standing on.
+
+Q: When does a hash map beat a sorted array?
+A: Point lookups: expected O(1) against O(log n). But a sorted
+array wins on range scans, ordered iteration, and memory
+locality — and its worst case is one binary search, not a
+collision storm. Choose by access pattern, not by big-O alone.
+
+Q: Why does an in-place algorithm matter beyond saving memory?
+A: Cache. An in-place partition touches each element once,
+sequentially; an out-of-place version doubles the traffic and
+scatters writes. On modern hardware the memory behavior often
+decides the real constant factors.
+
+Q: What is the actual cost of a binary heap's cache behavior?
+A: Poor by layout: children sit at indices 2i and 2i+1, far apart
+for large heaps, so sift-down chases pointers across memory.
+A B-heap (blocks of siblings packed together) restores locality
+and can beat the classic layout by multiples on large heaps.
+
+Q: Why are B-trees everywhere in storage engines?
+A: One node = one page = one disk read. The branching factor is
+chosen so height stays at 3-4 levels for billions of keys —
+each level costs exactly one page miss, and everything else is
+a cache hit.
+
+Q: What does a bloom filter trade?
+A: Memory for false positives. It can say "definitely not present"
+cheaply and "maybe present" with a tunable error rate. Perfect
+in front of a disk or network lookup you want to skip, useless
+wherever a false positive is unacceptable.
+
+Q: Why is quicksort's worst case rare in practice?
+A: It needs consistently bad pivots. Random pivot selection or
+median-of-three makes adversarial inputs improbable, and the
+inner loop's cache behavior is so good that it beats merge sort
+on real arrays despite the theoretical tie.
+
+Q: When is linear scan the right algorithm?
+A: Small n, branchless form, contiguous data. Under a few dozen
+elements the constant factors own the race; a predictable scan
+beats a clever log-time structure that misses cache every step.
+
+Q: What is a ring buffer for?
+A: Fixed-capacity FIFO with no allocation and no shifting: head
+and tail indices wrap modulo capacity. Producers and consumers
+touch different slots, so a single-producer single-consumer
+ring is lock-free with just memory ordering.
+
+Q: Why does memoization sometimes slow a program down?
+A: The cache costs a hash and a lookup per call; if the input
+space is mostly cold, you pay for bookkeeping and memory
+pressure without hits. Memoize the hot, pure, expensive calls
+only — profiling decides which those are.
+
+Q: What makes an algorithm "cache-oblivious"?
+A: It achieves optimal cache behavior without knowing the cache
+size, by recursively dividing work until blocks fit whatever
+the hardware has. Elegant, and occasionally slower than a
+tuned blocked version — the constants matter.
+
+Q: Why do graphs resist vectorization?
+A: Pointer-chasing by nature: each vertex's neighbors live
+wherever they live. Reordering vertices by traversal pattern
+and storing adjacency densely (CSR) recovers enough locality
+to matter; truly random access patterns stay bandwidth-bound.
+
+Q: What is the difference between stable and unstable sorting,
+and when does it matter?
+A: Stability preserves the relative order of equal keys —
+essential when sorting by secondary keys in passes. Unstable
+sorts are faster and fine when keys are unique or the order
+of equals is meaningless.
+
+Q: Why is exponential search useful on unbounded streams?
+A: It finds a bound by doubling (1, 2, 4, ...) then binary
+searches within it — you never need to know the size in
+advance, and the probe count stays O(log n) even when the
+answer is far out.
+
+Q: What does amortized analysis actually promise?
+A: The average over a sequence, not each call. A dynamic array's
+occasional doubling is O(1) amortized, but a real-time system
+cares about the worst single call — that is why incremental
+resizing exists.
+
+Q: When should you store an index instead of a pointer?
+A: When the container may reallocate or be serialized. Indices
+survive moves and disk round-trips; pointers survive neither.
+Generation counters on top catch use-after-free through a
+stale index.
+
+Q: Why does counting sort beat comparison sorts on small ranges?
+A: It never compares: tally occurrences, write back by count.
+O(n + range). For bytes or small integers this demolishes
+O(n log n) — but range is the tax, so it is a specialty tool.
+
+Q: What is the one question to ask before optimizing an algorithm?
+A: What is n actually? A thousand-element input makes almost
+anything fast; a billion makes the constant factors and the
+memory pattern the whole game. Algorithm choice is a function
+of scale, not taste.
