@@ -35,3 +35,14 @@ trained heads' configs cite.
 
 All entries are authored in-repo and released under
 [CC0 1.0 Universal](LICENSE). New corpora: the next number in their category.
+
+| technical-007 | Technical Q&A long-form (en) | `corpora/technical/technical-007-en-qa.txt` | en | the technical bank, varied phrasings |
+| technical-008 | Technical Q&A long-form (zh) | `corpora/technical/technical-008-zh-qa.txt` | zh | the technical bank, varied phrasings |
+| code-006 | Code concept explanations (en) | `corpora/code/code-006-en-concepts.txt` | en | concepts / trade-offs / practice |
+| code-007 | Code concept explanations (zh) | `corpora/code/code-007-zh-concepts.txt` | zh | concepts / trade-offs / practice |
+| assistant-006 | Task plans (en) | `corpora/assistant/assistant-006-en-plans.txt` | en | planning / step lists |
+| assistant-007 | Task plans (zh) | `corpora/assistant/assistant-007-zh-plans.txt` | zh | planning / step lists |
+| knowledge-005 | Fact entries (en) | `corpora/knowledge/knowledge-005-en-facts.txt` | en | curated facts, varied phrasing |
+| knowledge-006 | Fact entries (zh) | `corpora/knowledge/knowledge-006-zh-facts.txt` | zh | curated facts, varied phrasing |
+| dialogue-004 | Two-party exchanges (en) | `corpora/dialogue/dialogue-004-en-exchange.txt` | en | everyday chat |
+| dialogue-005 | Two-party exchanges (zh) | `corpora/dialogue/dialogue-005-zh-exchange.txt` | zh | everyday chat |
